@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Command Center | Livestock Vision Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #3b82f6; --bg: #030712; --glass: rgba(255, 255, 255, 0.03); --border: rgba(255, 255, 255, 0.1); }
+        
+        body { 
+            background-color: var(--bg); 
+            background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0);
+            background-size: 40px 40px;
+            color: white; 
+            font-family: 'Inter', sans-serif; 
+            margin: 0; 
+            overflow-x: hidden;
+        }
+
+        nav { 
+            padding: 1.5rem 5%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            backdrop-filter: blur(10px); 
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo { font-weight: 800; letter-spacing: 2px; color: var(--primary); }
+        nav a { color: #94a3b8; text-decoration: none; margin-left: 2rem; font-size: 0.8rem; font-weight: 700; transition: 0.3s; }
+        nav a:hover { color: white; }
+
+        .hero { 
+            height: 80vh; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            text-align: center;
+            padding: 0 10%;
+        }
+
+        .hero h1 { font-size: 4rem; font-weight: 800; margin: 0; letter-spacing: -2px; line-height: 1; }
+        .hero p { color: #94a3b8; font-size: 1.2rem; max-width: 600px; margin: 20px 0 40px; }
+
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 25px; 
+            max-width: 1200px; 
+            margin: -100px auto 100px;
+            padding: 0 5%;
+        }
+
+        .card { 
+            background: var(--glass); 
+            border: 1px solid var(--border); 
+            border-radius: 24px; 
+            padding: 40px; 
+            backdrop-filter: blur(20px); 
+            transition: 0.3s;
+            text-decoration: none;
+            color: white;
+        }
+
+        .card:hover { border-color: var(--primary); transform: translateY(-10px); background: rgba(59, 130, 246, 0.05); }
+        .card h3 { font-size: 1.5rem; margin: 0 0 10px; }
+        .card p { color: #94a3b8; font-size: 0.9rem; line-height: 1.6; }
+        .icon { width: 40px; height: 40px; background: var(--primary); border-radius: 12px; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+
+        .btn-main {
+            background: var(--primary);
+            color: white;
+            padding: 18px 35px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+            transition: 0.3s;
+        }
+        .btn-main:hover { transform: scale(1.05); box-shadow: 0 15px 40px rgba(59, 130, 246, 0.4); }
+
+        footer { text-align: center; padding: 50px; border-top: 1px solid var(--border); color: #475569; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">LIVESTOCK VISION PRO</div>
+    <div>
+        <a href="index.html" style="color:white;">HOME</a>
+        <a href="analyze.html">SCANNER</a>
+        <a href="registry.html">REGISTRY</a>
+        <a href="services.html">SERVICES</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div style="color: var(--primary); font-weight: 800; margin-bottom: 20px;">AI-POWERED ECOSYSTEM</div>
+    <h1>The Future of <br><span style="color: var(--primary)">Animal Identity.</span></h1>
+    <p>A secure CNN-based classification platform integrating Blockchain-style fingerprinting and GIS mapping for modern agriculture.</p>
+    <a href="analyze.html" class="btn-main">Launch AI Scanner</a>
+</section>
+
+<div class="grid">
+    <a href="analyze.html" class="card">
+        <div class="icon">AI</div>
+        <h3>Neural Analysis</h3>
+        <p>Utilize optimized CNN architectures to identify livestock species and verify health status with high confidence.</p>
+    </a>
+
+    <a href="registry.html" class="card">
+        <div class="icon">BC</div>
+        <h3>Secure Registry</h3>
+        <p>Access the immutable digital ledger of all registered animals, verified via SHA-256 secure hashing algorithms.</p>
+    </a>
+
+    <a href="services.html" class="card">
+        <div class="icon">GIS</div>
+        <h3>Vet Services</h3>
+        <p>Connect with local veterinary ecosystems and track livestock density through geographical mapping.</p>
+    </a>
+</div>
+
+<footer>
+    &copy; 2026 Livestock Vision Pro
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Veterinary Services | Livestock Vision Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #3b82f6; --bg: #0a0c10; --card: rgba(255, 255, 255, 0.03); }
+        body { background: var(--bg); color: white; font-family: 'Inter', sans-serif; margin: 0; padding: 5%; }
+        
+        nav { margin-bottom: 50px; display: flex; justify-content: space-between; border-bottom: 1px solid #333; padding-bottom: 20px; }
+        nav a { color: #94a3b8; text-decoration: none; margin-left: 20px; font-weight: 700; font-size: 0.8rem; }
+        
+        .header-box { margin-bottom: 40px; }
+        .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        
+        .service-card { background: var(--card); border: 1px solid #333; border-radius: 20px; padding: 25px; transition: 0.3s; }
+        .service-card:hover { border-color: var(--primary); transform: translateY(-5px); }
+        
+        .status-pill { display: inline-block; padding: 4px 12px; border-radius: 50px; font-size: 0.7rem; font-weight: 800; margin-bottom: 15px; }
+        .urgent { background: #ef444420; color: #ef4444; border: 1px solid #ef444440; }
+        
+        .btn-call { display: block; width: 100%; padding: 12px; background: var(--primary); color: white; text-align: center; text-decoration: none; border-radius: 8px; font-weight: 700; margin-top: 20px; }
+        
+        .map-sim { width: 100%; height: 200px; background: #111; border-radius: 12px; margin-top: 15px; border: 1px solid #222; position: relative; overflow: hidden; }
+        .dot { width: 10px; height: 10px; background: var(--primary); border-radius: 50%; position: absolute; box-shadow: 0 0 10px var(--primary); }
+    </style>
+</head>
+<body>
+    <nav>
+        <span style="font-weight:700;">LIVESTOCK VISION PRO</span>
+        <div>
+            <a href="index.html">HOME</a>
+            <a href="analyze.html">SCANNER</a>
+            <a href="registry.html">REGISTRY</a>
+            <a href="services.html" style="color:var(--primary);">SERVICES</a>
+        </div>
+    </nav>
+
+    <div class="header-box">
+        <h1>Local Veterinary Ecosystem</h1>
+        <p style="color: #94a3b8;" id="welcome-msg">Connecting your livestock data to nearby professionals.</p>
+    </div>
+
+    <div class="service-grid">
+        <div class="service-card" id="vet-card">
+            <span class="status-pill urgent" id="alert-pill" style="display:none;">CRITICAL ASSISTANCE</span>
+            <h3>City Veterinary Hospital</h3>
+            <p style="font-size: 0.85rem; color: #94a3b8;">Specialized in large animal diagnostics and emergency surgeries.</p>
+            <div class="map-sim"><div class="dot" style="top:40%; left:60%;"></div></div>
+            <a href="tel:123456789" class="btn-call">Emergency Call</a>
+        </div>
+
+        <div class="service-card">
+            <h3>Agro-Feed Solutions</h3>
+            <p style="font-size: 0.85rem; color: #94a3b8;">Supplying high-protein fodder and mineral supplements for dairy herds.</p>
+            <div class="map-sim"><div class="dot" style="top:70%; left:20%;"></div></div>
+            <a href="#" class="btn-call" style="background: #333;">Check Inventory</a>
+        </div>
+
+        <div class="service-card">
+            <h3>District Vaccine Depot</h3>
+            <p style="font-size: 0.85rem; color: #94a3b8;">Government-authorized center for FMD and Lumpy Skin Disease vaccines.</p>
+            <div class="map-sim"><div class="dot" style="top:30%; left:30%;"></div></div>
+            <a href="#" class="btn-call" style="background: #333;">Schedule Slot</a>
+        </div>
+    </div>
+
+    <script>
+        function checkRecentHealth() {
+            // Get last scan from LocalStorage
+            const scans = JSON.parse(localStorage.getItem('livestock_scans') || '[]');
+            if (scans.length > 0) {
+                const lastScan = scans[scans.length - 1];
+                const msg = document.getElementById('welcome-msg');
+                
+                if (lastScan.health === "Warning" || lastScan.health === "Monitor") {
+                    msg.innerHTML = `⚠️ <strong>Attention:</strong> Based on your last scan (${lastScan.id}), we recommend contacting an Emergency Vet.`;
+                    document.getElementById('alert-pill').style.display = 'block';
+                    document.getElementById('vet-card').style.borderColor = '#ef4444';
+                } else {
+                    msg.innerHTML = `Your last identified animal (${lastScan.type}) appears healthy. Stay updated with local services.`;
+                }
+            }
+        }
+        window.onload = checkRecentHealth;
+    </script>
+</body>
+</html>
